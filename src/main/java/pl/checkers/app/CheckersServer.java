@@ -27,7 +27,8 @@ public class CheckersServer {
         }
     }
     private void handle(Client client) {
-        try (client.socket; BufferedReader in = new BufferedReader(new InputStreamReader(client.socket.getInputStream()))) {
+        try (client.socket;
+            BufferedReader in = new BufferedReader(new InputStreamReader(client.socket.getInputStream()))) {
             String line;
             while ((line = in.readLine()) != null) {
                 try {
@@ -41,9 +42,11 @@ public class CheckersServer {
             }
         } catch (IOException ignored) { }
     }
+
     private synchronized void broadcast(String message) {
         for (Client client : clients) client.out.println(message);
     }
+    
     private record Client(Socket socket, Piece.Color color, PrintWriter out) {
         Client(Socket socket, Piece.Color color) throws IOException {
             this(socket, color, new PrintWriter(socket.getOutputStream(), true));

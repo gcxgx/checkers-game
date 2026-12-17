@@ -11,6 +11,7 @@ public class Board {
             if (new Field(col, row).dark()) board.put(new Field(col, row), new Piece(Piece.Color.BLACK));
         return board;
     }
+
     public Piece at(Field field) { return field.onBoard() ? pieces[field.row() - 1][field.column()] : null; }
     void put(Field field, Piece piece) { pieces[field.row() - 1][field.column()] = piece; }
     void move(Move move) { put(move.to(), at(move.from())); put(move.from(), null); }
@@ -20,6 +21,7 @@ public class Board {
         for (Piece[] row : pieces) for (Piece piece : row) if (piece != null && piece.color() == color) count++;
         return count;
     }
+    
     @Override public String toString() {
         StringBuilder out = new StringBuilder();
         for (int row = 8; row >= 1; row--) {

@@ -1,0 +1,77 @@
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>0</x><y>0</y><w>176</w><h>112</h></coordinates><panel_attributes>Field
+--
+column: int
+row: int
+--
++ onBoard(): boolean
++ dark(): boolean
++ parse(text): Field
++ toString(): String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>176</y><w>176</w><h>96</h></coordinates><panel_attributes>Move
+--
+from: Field
+to: Field
+--
++ parse(text): Move</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>352</y><w>208</w><h>160</h></coordinates><panel_attributes>Board
+--
+- pieces: Piece[8][8]
+--
++ initial(): Board
++ at(field): Piece
+~ put(field, piece): void
+~ move(move): void
+~ remove(field): void
++ count(color): int
++ toString(): String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>256</x><y>0</y><w>184</w><h>64</h></coordinates><panel_attributes>Piece
+--
+color: Color</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>256</x><y>144</y><w>184</w><h>120</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Color
+--
+WHITE
+BLACK
+--
++ other(): Color
++ forward(): int
++ toString(): String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLInterface</id><coordinates><x>520</x><y>0</y><w>176</w><h>80</h></coordinates><panel_attributes>MoveRules
+--
++ legal(board, player, move): boolean
++ captured(board, move): Field</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>488</x><y>144</y><w>240</w><h>88</h></coordinates><panel_attributes>BasicMoveRules
+--
+--
++ legal(board, player, move): boolean
++ captured(board, move): Field</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>488</x><y>352</y><w>240</w><h>176</h></coordinates><panel_attributes>Game
+--
+- board: Board
+- rules: MoveRules
+- turn: Piece.Color = WHITE
+--
++ Game()
++ Game(board, rules)
++ play(player, move): String
++ turn(): Color
++ state(): String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>784</x><y>0</y><w>160</w><h>80</h></coordinates><panel_attributes>Main
+--
++ main(args): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>784</x><y>144</y><w>200</w><h>72</h></coordinates><panel_attributes>CheckersClient
+--
++ main(args): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>784</x><y>352</y><w>216</w><h>136</h></coordinates><panel_attributes>CheckersServer
+--
+- game: Game
+- clients: List&lt;Client&gt;
+--
++ main(args): void
++ run(port): void
+- handle(client): void
+- broadcast(message): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>784</x><y>536</y><w>216</w><h>80</h></coordinates><panel_attributes>&lt;&lt;private record&gt;&gt;
+CheckersServer.Client
+--
+socket: Socket
+color: Piece.Color
+out: PrintWriter</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>80</x><y>104</y><w>32</w><h>88</h></coordinates><panel_attributes>lt=-
+m1=2
+m2=1</panel_attributes><additional_attributes>10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>328</x><y>56</y><w>40</w><h>104</h></coordinates><panel_attributes>lt=-
+m1=0..*
+m2=1</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>200</x><y>424</y><w>304</w><h>32</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=1</panel_attributes><additional_attributes>10;10;360;10</additional_attributes></element><element><id>Relation</id><coordinates><x>104</x><y>56</y><w>368</w><h>312</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=</panel_attributes><additional_attributes>10;360;130;340;440;340;440;50;290;50;290;10</additional_attributes></element><element><id>Relation</id><coordinates><x>600</x><y>80</y><w>24</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>40</y><w>48</w><h>384</h></coordinates><panel_attributes>lt=..</panel_attributes><additional_attributes>40;10;10;10;10;460;40;460</additional_attributes></element><element><id>Relation</id><coordinates><x>720</x><y>424</y><w>80</w><h>24</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;80;10</additional_attributes></element><element><id>Relation</id><coordinates><x>856</x><y>72</y><w>24</w><h>88</h></coordinates><panel_attributes>lt=..</panel_attributes><additional_attributes>10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>936</x><y>32</y><w>104</w><h>432</h></coordinates><panel_attributes>lt=..</panel_attributes><additional_attributes>10;10;110;10;110;520;80;520</additional_attributes></element><element><id>Relation</id><coordinates><x>856</x><y>208</y><w>40</w><h>160</h></coordinates><panel_attributes>lt=-
+TCP</panel_attributes><additional_attributes>10;10;10;180</additional_attributes></element><element><id>Relation</id><coordinates><x>880</x><y>480</y><w>24</w><h>72</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Text</id><coordinates><x>352</x><y>96</y><w>48</w><h>40</h></coordinates><panel_attributes>0..64</panel_attributes><additional_attributes></additional_attributes></element></diagram>

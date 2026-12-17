@@ -1,5 +1,8 @@
 package pl.checkers.app;
 
+import pl.checkers.app.rules.BasicMoveRules;
+import pl.checkers.app.rules.MoveRules;
+
 public class Game {
     private final Board board;
     private final MoveRules rules;

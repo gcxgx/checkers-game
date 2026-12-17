@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
-    @Test void startingBoardHasTwelvePiecesPerSideOnDarkSquares() {
+    @Test void startingBoard() {
         Board board = Board.initial();
         assertEquals(12, board.count(Piece.Color.WHITE));
         assertEquals(12, board.count(Piece.Color.BLACK));

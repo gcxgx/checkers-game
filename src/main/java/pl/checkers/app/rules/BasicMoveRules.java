@@ -1,4 +1,9 @@
-package pl.checkers.app;
+package pl.checkers.app.rules;
+
+import pl.checkers.app.Board;
+import pl.checkers.app.Field;
+import pl.checkers.app.Move;
+import pl.checkers.app.Piece;
 
 public class BasicMoveRules implements MoveRules {
     @Override public boolean legal(Board board, Piece.Color player, Move move) {
@@ -20,4 +25,4 @@ public class BasicMoveRules implements MoveRules {
         if (Math.abs(move.to().column() - move.from().column()) != 2) return null;
         return new Field((move.from().column() + move.to().column()) / 2, (move.from().row() + move.to().row()) / 2);
     }
-}
+}   
